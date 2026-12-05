@@ -1,0 +1,357 @@
+@model Konak_Bul.Models.HotelDetailViewModel
+
+@{
+    // ---- Kısa yollar ----
+    var d = Model.Detail!;      // otel detayı (Controller bulunamazsa zaten 404 verecek)
+    var s = Model.Search;       // kullanıcının aradığı bilgiler
+
+    ViewData["Title"] = d.HotelName;
+
+    // ---- Tarih ve gece sayısı (liste sayfasındakiyle aynı mantık) ----
+    var tr = new System.Globalization.CultureInfo("tr-TR");
+    var geceSayisi = (s.Checkin.HasValue && s.Checkout.HasValue)
+        ? (s.Checkout.Value - s.Checkin.Value).Days : 0;
+    var girisYazi = s.Checkin?.ToString("d MMMM yyyy", tr) ?? "-";
+    var cikisYazi = s.Checkout?.ToString("d MMMM yyyy", tr) ?? "-";
+
+    // "Oteller" linkine dönerken aramayı kaybetmeyelim diye tarihleri URL biçiminde hazırla
+    var girisUrl = s.Checkin?.ToString("yyyy-MM-dd");
+    var cikisUrl = s.Checkout?.ToString("yyyy-MM-dd");
+
+    // Misafir metni: "2 Yetişkin, 1 Çocuk"
+    var misafirYazi = s.Adults + " Yetişkin" + (s.Children > 0 ? ", " + s.Children + " Çocuk" : "");
+
+    // ---- Açıklama metinleri: 6 = genel tanıtım, 7 = kurallar/notlar ----
+    var genelMetin = Model.Descriptions.FirstOrDefault(x => x.DescriptionTypeId == 6)?.Description;
+    var kuralMetin = Model.Descriptions.FirstOrDefault(x => x.DescriptionTypeId == 7)?.Description;
+
+    // ---- Fotoğraflar: otelin kendi galerisi yok, bütün odaların fotoğraflarını birleştiriyoruz ----
+    var fotolar = d.Rooms.Values
+        .SelectMany(r => r.Photos)
+        .Select(p => p.Url)
+        .Where(u => !string.IsNullOrEmpty(u))
+        .Select(u => u!)
+        .Distinct()
+        .ToList();
+
+    // ---- Konum: ondalık ayracı nokta olmalı (Türkçe kültürde virgül olurdu) ----
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var haritaUrl = "https://www.google.com/maps?q=" + d.Latitude.ToString(inv) + "," + d.Longitude.ToString(inv);
+
+    // ---- API'deki ikon adı -> Bootstrap ikonu eşleştirmesi ----
+    var ikonlar = new Dictionary<string, string>
+    {
+        ["pool"] = "bi-water",
+        ["nosmoking"] = "bi-slash-circle",
+        ["spa"] = "bi-flower1",
+        ["fitness"] = "bi-activity",
+        ["shuttle"] = "bi-bus-front",
+        ["clean"] = "bi-bell",
+        ["food_and_drink"] = "bi-cup-hot",
+        ["disabled"] = "bi-universal-access",
+        ["wifi"] = "bi-wifi",
+        ["parking_sign"] = "bi-p-square",
+        ["family"] = "bi-people"
+    };
+    // Eşleşme yoksa genel bir onay ikonu kullan
+    string Ikon(string? ad) => (ad != null && ikonlar.TryGetValue(ad, out var ik)) ? ik : "bi-check2-circle";
+
+    // ---- Fiyat ----
+    var fiyat = d.PriceBreakdown?.GrossAmount;
+    var vergi = d.PriceBreakdown?.ExcludedAmount;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/hotel-detail.css" asp-append-version="true" />
+}
+
+<main class="hotel-page">
+    <div class="container">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb sf-breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                <li class="breadcrumb-item">
+                    @* Liste sayfasına, aynı arama bilgileriyle geri dön *@
+                    <a asp-controller="Hotel" asp-action="HotelList"
+                       asp-route-destination="@s.Destination"
+                       asp-route-checkin="@girisUrl" asp-route-checkout="@cikisUrl"
+                       asp-route-adults="@s.Adults" asp-route-children="@s.Children"
+                       asp-route-rooms="@s.Rooms" asp-route-childAges="@s.ChildAges"
+                       asp-route-currency="@s.Currency">Oteller</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">@d.HotelName</li>
+            </ol>
+        </nav>
+
+        <!-- Başlık -->
+        <section class="hotel-heading">
+            <div class="heading-main">
+                <h1 class="hotel-title">@d.HotelName</h1>
+
+                @if (d.StarRating > 0)
+                {
+                    <div class="hotel-stars">
+                        <span class="stars" aria-label="@d.StarRating yıldız">@(new string('★', d.StarRating))</span>
+                        <span class="stars-text">@d.StarRating Yıldızlı Otel</span>
+                    </div>
+                }
+
+                <p class="hotel-address">
+                    <i class="bi bi-geo-alt"></i>
+                    <span>@d.Address, @d.District, @d.City</span>
+                    <a href="#location" class="map-link">Haritada Göster</a>
+                </p>
+            </div>
+
+            <div class="heading-side">
+                <div class="heading-rating">
+                    <div class="rating-text">
+                        <strong>Değerlendirme</strong>
+                        <span>@d.ReviewCount.ToString("N0") değerlendirme</span>
+                    </div>
+                </div>
+                <div class="heading-actions">
+                    <button type="button" class="icon-btn fav-btn" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeri: ilk fotoğraf büyük, sonraki 4'ü küçük -->
+        @if (fotolar.Count > 0)
+        {
+            <section class="hotel-gallery" aria-label="Otel fotoğrafları">
+                <a href="#hotelPhotos" class="gallery-item gallery-main">
+                    <img src="@fotolar[0]" alt="@d.HotelName">
+                </a>
+                @for (var i = 1; i < Math.Min(5, fotolar.Count); i++)
+                {
+                    var sonMu = (i == 4 && fotolar.Count > 5);
+                    <a href="#hotelPhotos" class="gallery-item @(sonMu ? "gallery-more" : "")">
+                        <img src="@fotolar[i]" alt="@d.HotelName fotoğraf @(i + 1)" loading="lazy">
+                        @if (sonMu)
+                        {
+                            <span class="gallery-overlay"><i class="bi bi-images"></i> +@(fotolar.Count - 5) Fotoğraf</span>
+                        }
+                    </a>
+                }
+            </section>
+        }
+
+        <div class="row g-4 g-xl-5 detail-layout">
+
+            <!-- Sol kolon -->
+            <div class="col-lg-8">
+
+                <!-- Otel Hakkında -->
+                <section class="detail-block" id="about">
+                    <h2 class="block-title">Otel Hakkında</h2>
+                    <div class="about-text">
+                        @if (!string.IsNullOrWhiteSpace(genelMetin))
+                        {
+                            @* Metin boş satırlarla paragraflara ayrılmış, her paragrafı <p> içine koyuyoruz *@
+                            @foreach (var paragraf in genelMetin.Split("\n\n", StringSplitOptions.RemoveEmptyEntries))
+                            {
+                                <p>@paragraf</p>
+                            }
+                        }
+                        else
+                        {
+                            <p>Bu otel için açıklama bulunamadı.</p>
+                        }
+                    </div>
+                </section>
+
+                <!-- Özellikler -->
+                @if (d.FacilitiesBlock != null && d.FacilitiesBlock.Facilities.Count > 0)
+                {
+                    <section class="detail-block" id="facilities">
+                        <h2 class="block-title">Popüler Özellikler</h2>
+                        <div class="row g-3 facility-grid">
+                            @foreach (var f in d.FacilitiesBlock.Facilities)
+                            {
+                                <div class="col-6 col-md-4">
+                                    <div class="facility-item">
+                                        <span class="facility-icon"><i class="bi @Ikon(f.Icon)"></i></span>
+                                        <span class="facility-text"><strong>@f.Name</strong></span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </section>
+                }
+
+                <!-- Konum -->
+                <section class="detail-block" id="location">
+                    <h2 class="block-title">Otel Konumu</h2>
+                    <div class="location-body">
+                        <p class="location-address">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>@d.Address, @d.Zip @d.City</span>
+                        </p>
+                        <a href="@haritaUrl" target="_blank" rel="noopener" class="map-link">Haritada Aç</a>
+                    </div>
+                </section>
+
+                <!-- Odalar -->
+                <section class="detail-block" id="rooms">
+                    <div class="block-head">
+                        <h2 class="block-title">Uygun Odalar</h2>
+                        <p class="block-text">@girisYazi - @cikisYazi · @geceSayisi Gece · @misafirYazi · @s.Rooms Oda</p>
+                    </div>
+
+                    <div class="room-list">
+                        @foreach (var oda in d.Block)
+                        {
+                            // Oda kimliği ile "rooms" sözlüğünden fotoğraf ve açıklamayı bul
+                            d.Rooms.TryGetValue(oda.RoomId.ToString(), out var odaBilgi);
+                            var odaFoto = odaBilgi?.Photos.FirstOrDefault()?.Url;
+
+                            <article class="room-card">
+                                <div class="room-media">
+                                    @if (!string.IsNullOrEmpty(odaFoto))
+                                    {
+                                        <img src="@odaFoto" alt="@oda.RoomName" loading="lazy">
+                                    }
+                                </div>
+                                <div class="room-info">
+                                    <h3 class="room-name">@oda.RoomName</h3>
+                                    <ul class="room-specs">
+                                        @if (!string.IsNullOrEmpty(oda.MaxOccupancy))
+                                        {
+                                            <li><i class="bi bi-person"></i> En fazla @oda.MaxOccupancy kişi</li>
+                                        }
+                                        @if (oda.SurfaceM2.HasValue && oda.SurfaceM2 > 0)
+                                        {
+                                            <li><i class="bi bi-arrows-angle-expand"></i> @oda.SurfaceM2 m²</li>
+                                        }
+                                    </ul>
+                                    <ul class="room-perks">
+                                        @if (!string.IsNullOrEmpty(oda.MealPlan))
+                                        {
+                                            <li><i class="bi bi-cup-hot"></i> @oda.MealPlan</li>
+                                        }
+                                    </ul>
+                                    <span class="policy-text">
+                                        <i class="bi bi-info-circle"></i>
+                                        @(oda.Refundable == 1 ? "Ücretsiz iptal" : "İade edilmez")
+                                    </span>
+                                    @if (!string.IsNullOrWhiteSpace(odaBilgi?.Description))
+                                    {
+                                        <p class="block-text mt-2">@odaBilgi.Description</p>
+                                    }
+                                </div>
+                            </article>
+                        }
+                    </div>
+                </section>
+
+                <!-- Önemli bilgiler (kurallar) -->
+                @if (!string.IsNullOrWhiteSpace(kuralMetin))
+                {
+                    <section class="detail-block" id="rules">
+                        <h2 class="block-title">Önemli Bilgiler</h2>
+                        <div class="about-text">
+                            @foreach (var paragraf in kuralMetin.Split("\n\n", StringSplitOptions.RemoveEmptyEntries))
+                            {
+                                <p>@paragraf</p>
+                            }
+                        </div>
+                    </section>
+                }
+            </div>
+
+            <!-- Sağ kolon: Konaklama özeti -->
+            <aside class="col-lg-4">
+                <div class="booking-card">
+                    <h2 class="booking-title">Konaklama Özeti</h2>
+
+                    <dl class="booking-list">
+                        <div><dt><i class="bi bi-box-arrow-in-right"></i> Giriş</dt><dd>@girisYazi</dd></div>
+                        <div><dt><i class="bi bi-box-arrow-right"></i> Çıkış</dt><dd>@cikisYazi</dd></div>
+                        <div><dt><i class="bi bi-moon"></i> Süre</dt><dd>@geceSayisi Gece</dd></div>
+                        <div><dt><i class="bi bi-people"></i> Misafir</dt><dd>@misafirYazi</dd></div>
+                        <div><dt><i class="bi bi-door-closed"></i> Oda</dt><dd>@s.Rooms Oda</dd></div>
+                    </dl>
+
+                    @if (fiyat != null)
+                    {
+                        <div class="booking-price">
+                            <span class="price-meta">Başlangıç fiyatı</span>
+                            <span class="price price-lg">@fiyat.Currency @fiyat.Value.ToString("N0")</span>
+                            <span class="price-meta">@geceSayisi gece için</span>
+                        </div>
+
+                        <dl class="booking-total">
+                            <div><dt>Konaklama</dt><dd>@fiyat.Currency @fiyat.Value.ToString("N0")</dd></div>
+                            @if (vergi != null)
+                            {
+                                <div><dt>Vergiler ve ücretler</dt><dd>@vergi.Currency @vergi.Value.ToString("N0")</dd></div>
+                                <div class="total-row"><dt>Toplam</dt><dd>@fiyat.Currency @((fiyat.Value + vergi.Value).ToString("N0"))</dd></div>
+                            }
+                        </dl>
+                    }
+
+                    <a href="#rooms" class="btn btn-book w-100">
+                        <i class="bi bi-door-open"></i> Odaları Gör
+                    </a>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Fotoğraf slider'ı -->
+        @if (fotolar.Count > 0)
+        {
+            <section class="detail-block photos-block" id="hotelPhotos">
+                <div class="photos-head">
+                    <div>
+                        <h2 class="block-title">@d.HotelName Fotoğrafları</h2>
+                    </div>
+                    <div class="slider-nav">
+                        <button type="button" class="slider-btn" data-dir="-1" aria-label="Önceki fotoğraflar"><i class="bi bi-chevron-left"></i></button>
+                        <button type="button" class="slider-btn" data-dir="1" aria-label="Sonraki fotoğraflar"><i class="bi bi-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="photo-track" id="photoTrack" tabindex="0" aria-label="Otel fotoğrafları kaydırılabilir alan">
+                    @foreach (var foto in fotolar)
+                    {
+                        <figure class="photo-item">
+                            <a href="@foto" target="_blank" rel="noopener" class="photo-frame" aria-label="Fotoğrafı büyüt">
+                                <img src="@foto" alt="@d.HotelName" loading="lazy">
+                                <span class="photo-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
+                            </a>
+                        </figure>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</main>
+
+@* Slider okları ve favori kalbi (sadece arayüz) *@
+@section Scripts {
+    <script>
+        (function () {
+            var track = document.getElementById('photoTrack');
+            document.querySelectorAll('.slider-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    if (!track) return;
+                    var item = track.querySelector('.photo-item');
+                    var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+                    var step = item ? item.offsetWidth + gap : track.clientWidth;
+                    track.scrollBy({ left: step * parseInt(btn.dataset.dir, 10), behavior: 'smooth' });
+                });
+            });
+
+            document.querySelectorAll('.fav-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var active = btn.classList.toggle('is-active');
+                    btn.querySelector('i').className = active ? 'bi bi-heart-fill' : 'bi bi-heart';
+                    btn.setAttribute('aria-label', active ? 'Favorilerden çıkar' : 'Favorilere ekle');
+                });
+            });
+        })();
+    </script>
+}

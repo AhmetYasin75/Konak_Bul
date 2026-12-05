@@ -1,0 +1,19 @@
+{
+  "status": true,
+  "message": "Success",
+  "timestamp": 1796383343682,
+  "data": [
+    {
+      "descriptiontype_id": 6,
+      "description": "Located right next to Lima Metro Station, Hotel Galles is on Corso Buenos Aires, Milan's busiest shopping street. Its rooftop restaurant La Terrazza offers a memorable setting for a meal. Rooms come with free WiFi.\n\nAll rooms at this hotel are air conditioned. Some are complete with slippers and a luxury toiletry set. Each room is individually designed and has a pillow menu.\n\nThe buffet breakfast includes both savory and sweet specialties, such as eggs and bacon, fresh fruit and cakes. The restaurant La Terrazza, overlooking the city, serves a mix of international favorites and Italian dishes.\n\nWellness facilities include a gym, sauna, and Turkish bath. An indoor pool and a range of relaxing massages are also available.\n\nThe Duomo, Milan's cathedral, is just 4 metro stops away, while you can reach Milano Centrale Railway Station in just 15 minutes on foot. Linate International Airport is within a 15-minute drive of the property.",
+      "languagecode": "xu",
+      "hotel_id": "80754"
+    },
+    {
+      "description": "In the event of no-show for nonrefundable bookings, the hotel will keep the room until 12:00 of the day after the arrival. After this your room will be canceled and you will lose the total amount of the original booked stay.\n\nChildren under 18 must be accompanied by their parents or by a legal guardian. If accompanied by a third person this should show a signed consent form by the parents.\n\nPlease note that only domestic pets weighing up to 25 kgs are allowed. Final cleaning fee for pets of €25 is applied.\n\nPlease note that cash payments of EUR 1.999 or above are not permitted under current Italian law.\n\nWhen booked directly at check-in, breakfast costs EUR 14 per person per day.\n\nThe credit card that has been used to book a nonrefundable rate needs to be presented upon check-in. In case the credit card owner is not traveling with you, you are required to show a copy of his/her credit card and identification document.",
+      "languagecode": "xu",
+      "hotel_id": "80754",
+      "descriptiontype_id": 7
+    }
+  ]
+}

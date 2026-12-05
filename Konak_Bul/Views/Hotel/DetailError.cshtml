@@ -1,0 +1,17 @@
+﻿@model string
+
+@{
+    ViewData["Title"] = "Otel bilgisi alınamadı";
+}
+
+<main class="container py-5">
+    @* Controller'dan gelen mesajı (Model, bir metin) uyarı kutusunda göster *@
+    <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span>@Model</span>
+    </div>
+
+    @* Geri dön butonları *@
+    <a href="javascript:history.back()" class="btn btn-outline-secondary">Önceki sayfaya dön</a>
+    <a href="/" class="btn btn-primary ms-2">Ana sayfa</a>
+</main>

@@ -1,0 +1,539 @@
+﻿@model Konak_Bul.Models.HotelListViewModel
+
+@{
+    // Kısa yol: Model.Search yerine sadece "s" yazacağız
+    var s = Model.Search;
+
+    // Şehir boş bırakıldıysa sayfada boş görünmesin diye yedek metin
+    var sehir = string.IsNullOrWhiteSpace(s.Destination) ? "Seçilen bölge" : s.Destination;
+
+    // Sayfa başlığı (Layout'taki <title> alanına gider)
+    ViewData["Title"] = sehir + " Otelleri";
+
+    // Gece sayısı: çıkış tarihi - giriş tarihi. Tarih girilmediyse 0.
+    var geceSayisi = (s.Checkin.HasValue && s.Checkout.HasValue)
+        ? (s.Checkout.Value - s.Checkin.Value).Days
+        : 0;
+
+    // Tarihleri "3 Ocak 2027" biçiminde yaz (Türkçe ay adlarıyla)
+    var tr = new System.Globalization.CultureInfo("tr-TR");
+    var girisYazi = s.Checkin?.ToString("d MMMM yyyy", tr) ?? "-";
+    var cikisYazi = s.Checkout?.ToString("d MMMM yyyy", tr) ?? "-";
+    // Detay linkine eklenecek tarihler, URL biçiminde (2027-01-10)
+    var girisUrl = s.Checkin?.ToString("yyyy-MM-dd");
+    var cikisUrl = s.Checkout?.ToString("yyyy-MM-dd");
+}
+
+@* Sayfaya özel CSS *@
+@section Styles {
+    <link rel="stylesheet" href="~/css/hotel-list.css" asp-append-version="true" />
+}
+
+
+<!-- Search Summary -->
+<section class="search-summary">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb sf-breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="#">Oteller</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@sehir</li>
+            </ol>
+        </nav>
+
+        <h1 class="page-title">@sehir Otelleri</h1>
+        <p class="page-text">@sehir bölgesindeki konaklama seçeneklerini keşfedin.</p>
+
+        <!-- ASP.NET Core MVC'de: <form asp-controller="Hotel" asp-action="HotelList" method="get"> -->
+        <form class="summary-panel" action="#" method="get" role="search" onsubmit="return false;">
+            <div class="row g-2 g-lg-0 align-items-stretch">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <label class="summary-field" for="sDestination">
+                        <i class="bi bi-geo-alt"></i>
+                        <span class="summary-body">
+                            <span class="summary-label">Lokasyon</span>
+                            <input type="text" id="sDestination" name="destination" class="summary-input" value="Milano, İtalya">
+                        </span>
+                    </label>
+                </div>
+                <div class="col-6 col-md-3 col-lg">
+                    <label class="summary-field" for="sCheckin">
+                        <i class="bi bi-calendar3"></i>
+                        <span class="summary-body">
+                            <span class="summary-label">Giriş</span>
+                            <input type="text" id="sCheckin" name="checkin" class="summary-input" value="28 Ekim 2026">
+                        </span>
+                    </label>
+                </div>
+                <div class="col-6 col-md-3 col-lg">
+                    <label class="summary-field" for="sCheckout">
+                        <i class="bi bi-calendar3"></i>
+                        <span class="summary-body">
+                            <span class="summary-label">Çıkış</span>
+                            <input type="text" id="sCheckout" name="checkout" class="summary-input" value="31 Ekim 2026">
+                        </span>
+                    </label>
+                </div>
+                <div class="col-12 col-md-4 col-lg">
+                    <div class="summary-field">
+                        <i class="bi bi-people"></i>
+                        <span class="summary-body">
+                            <span class="summary-label">Misafir</span>
+                            <span class="summary-value">2 Yetişkin, 1 Çocuk</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-auto">
+                    <div class="summary-field">
+                        <i class="bi bi-door-closed"></i>
+                        <span class="summary-body">
+                            <span class="summary-label">Oda</span>
+                            <span class="summary-value">1 Oda</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-auto">
+                    <label class="summary-field" for="sCurrency">
+                        <span class="summary-body">
+                            <span class="summary-label">Para Birimi</span>
+                            <select id="sCurrency" name="currency" class="summary-input summary-select">
+                                <option value="EUR" selected>EUR</option>
+                                <option value="USD">USD</option>
+                                <option value="TRY">TRY</option>
+                                <option value="GBP">GBP</option>
+                            </select>
+                        </span>
+                    </label>
+                </div>
+                <div class="col-12 col-lg-auto summary-btn-col">
+                    <button type="submit" class="btn btn-update w-100" aria-label="Aramayı Güncelle">
+                        <i class="bi bi-search"></i>
+                        <span class="btn-update-label">Aramayı Güncelle</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="results-section">
+    <div class="container">
+
+        <!-- Results Toolbar -->
+        <div class="results-toolbar">
+            <div class="results-count">
+                <h2>@sehir için <strong>@Model.Hotels.Count konaklama</strong> bulundu</h2>
+                <span>@girisYazi – @cikisYazi, @geceSayisi gece</span>
+            </div>
+
+            <div class="toolbar-actions">
+                <!-- Mobil filtre butonu (lg altında görünür) -->
+                <button class="btn btn-filter d-lg-none" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#filtersPanel" aria-controls="filtersPanel">
+                    <i class="bi bi-sliders"></i> Filtrele
+                </button>
+
+                <div class="sort-box">
+                    <label for="sortBy"><i class="bi bi-arrow-down-up"></i> Sırala</label>
+                    <select id="sortBy" name="sortBy" class="form-select sort-select">
+                        <option value="recommended" selected>Önerilen</option>
+                        <option value="price_asc">En Düşük Fiyat</option>
+                        <option value="score_desc">En Yüksek Puan</option>
+                        <option value="stars_desc">Yıldıza Göre</option>
+                        <option value="reviews_desc">En Çok Değerlendirilen</option>
+                    </select>
+                </div>
+
+                <div class="view-switch d-none d-md-inline-flex" role="group" aria-label="Görünüm">
+                    <button type="button" class="active" aria-pressed="true" aria-label="Liste görünümü"><i class="bi bi-list-ul"></i></button>
+                    <button type="button" aria-pressed="false" aria-label="Grid görünümü"><i class="bi bi-grid"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Filters -->
+            <!-- offcanvas-lg: lg ve üzerinde sol kolonda görünür, altında offcanvas panele dönüşür -->
+            <aside class="col-lg-3">
+                <div class="offcanvas-lg offcanvas-start filters-offcanvas" tabindex="-1" id="filtersPanel" aria-labelledby="filtersTitle">
+                    <div class="filters-card">
+                        <div class="filters-head">
+                            <h2 id="filtersTitle">Filtreler</h2>
+                            <div class="d-flex align-items-center gap-2">
+                                <a href="#" class="clear-link">Tümünü Temizle</a>
+                                <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas"
+                                        data-bs-target="#filtersPanel" aria-label="Kapat"></button>
+                            </div>
+                        </div>
+
+                        <div class="accordion filter-accordion" id="filterAccordion">
+
+                            <!-- A. Fiyat -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fPrice" aria-expanded="true" aria-controls="fPrice">
+                                        Gecelik Fiyat
+                                    </button>
+                                </h3>
+                                <div id="fPrice" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <div class="price-range" aria-hidden="true">
+                                            <div class="price-track"><div class="price-fill"></div></div>
+                                            <span class="price-thumb" style="left: 12%"></span>
+                                            <span class="price-thumb" style="left: 78%"></span>
+                                        </div>
+                                        <div class="price-scale"><span>€50</span><span>€500+</span></div>
+                                        <div class="row g-2 mt-1">
+                                            <div class="col-6">
+                                                <label class="mini-label" for="minPrice">Minimum</label>
+                                                <div class="price-input">
+                                                    <span>€</span>
+                                                    <input type="number" id="minPrice" name="minPrice" value="100" min="0">
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="mini-label" for="maxPrice">Maksimum</label>
+                                                <div class="price-input">
+                                                    <span>€</span>
+                                                    <input type="number" id="maxPrice" name="maxPrice" value="400" min="0">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- B. Yıldız -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fStars" aria-expanded="true" aria-controls="fStars">
+                                        Yıldız Sayısı
+                                    </button>
+                                </h3>
+                                <div id="fStars" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="stars" value="5">
+                                            <span class="option-text"><span class="stars-inline">★★★★★</span> 5 Yıldız</span>
+                                            <span class="option-count">24</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="stars" value="4" checked>
+                                            <span class="option-text"><span class="stars-inline">★★★★</span> 4 Yıldız</span>
+                                            <span class="option-count">86</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="stars" value="3">
+                                            <span class="option-text"><span class="stars-inline">★★★</span> 3 Yıldız</span>
+                                            <span class="option-count">142</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="stars" value="2">
+                                            <span class="option-text"><span class="stars-inline">★★</span> 2 Yıldız</span>
+                                            <span class="option-count">57</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- C. Misafir Puanı -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fScore" aria-expanded="true" aria-controls="fScore">
+                                        Misafir Puanı
+                                    </button>
+                                </h3>
+                                <div id="fScore" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="radio" name="minScore" value="9">
+                                            <span class="option-text"><span class="score-chip">9+</span> Olağanüstü</span>
+                                            <span class="option-count">38</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="radio" name="minScore" value="8" checked>
+                                            <span class="option-text"><span class="score-chip">8+</span> Çok İyi</span>
+                                            <span class="option-count">164</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="radio" name="minScore" value="7">
+                                            <span class="option-text"><span class="score-chip">7+</span> İyi</span>
+                                            <span class="option-count">271</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="radio" name="minScore" value="6">
+                                            <span class="option-text"><span class="score-chip">6+</span> Keyifli</span>
+                                            <span class="option-count">352</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- D. Konaklama Türü -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fType" aria-expanded="true" aria-controls="fType">
+                                        Konaklama Türü
+                                    </button>
+                                </h3>
+                                <div id="fType" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="type" value="hotel" checked>
+                                            <span class="option-text">Otel</span>
+                                            <span class="option-count">248</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="type" value="apartment">
+                                            <span class="option-text">Daire</span>
+                                            <span class="option-count">96</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="type" value="aparthotel">
+                                            <span class="option-text">Apart Otel</span>
+                                            <span class="option-count">41</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="type" value="resort">
+                                            <span class="option-text">Resort</span>
+                                            <span class="option-count">7</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="type" value="hostel">
+                                            <span class="option-text">Hostel</span>
+                                            <span class="option-count">44</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- E. Popüler Özellikler -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fFacilities" aria-expanded="false" aria-controls="fFacilities">
+                                        Popüler Özellikler
+                                    </button>
+                                </h3>
+                                <div id="fFacilities" class="accordion-collapse collapse">
+                                    <div class="accordion-body">
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="facilities" value="wifi" checked>
+                                            <span class="option-text">Ücretsiz Wi-Fi</span>
+                                            <span class="option-count">412</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="facilities" value="breakfast">
+                                            <span class="option-text">Kahvaltı Dahil</span>
+                                            <span class="option-count">187</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="facilities" value="parking">
+                                            <span class="option-text">Otopark</span>
+                                            <span class="option-count">134</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="facilities" value="ac">
+                                            <span class="option-text">Klima</span>
+                                            <span class="option-count">398</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="facilities" value="pool">
+                                            <span class="option-text">Havuz</span>
+                                            <span class="option-count">22</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="facilities" value="spa">
+                                            <span class="option-text">Spa</span>
+                                            <span class="option-count">31</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="facilities" value="fitness">
+                                            <span class="option-text">Fitness Merkezi</span>
+                                            <span class="option-count">76</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="facilities" value="pets">
+                                            <span class="option-text">Evcil Hayvan Kabul Edilir</span>
+                                            <span class="option-count">118</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- F. Bölge -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fDistrict" aria-expanded="false" aria-controls="fDistrict">
+                                        Bölge
+                                    </button>
+                                </h3>
+                                <div id="fDistrict" class="accordion-collapse collapse">
+                                    <div class="accordion-body">
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="district" value="centro">
+                                            <span class="option-text">Milano Merkez</span>
+                                            <span class="option-count">128</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="district" value="centrale">
+                                            <span class="option-text">Stazione Centrale</span>
+                                            <span class="option-count">94</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="district" value="navigli">
+                                            <span class="option-text">Navigli</span>
+                                            <span class="option-count">47</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="district" value="duomo">
+                                            <span class="option-text">Duomo</span>
+                                            <span class="option-count">63</span>
+                                        </label>
+                                        <label class="filter-option">
+                                            <input class="form-check-input" type="checkbox" name="district" value="brera">
+                                            <span class="option-text">Brera</span>
+                                            <span class="option-count">38</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mobilde sonuçları göster butonu -->
+                        <div class="filters-footer d-lg-none">
+                            <button type="button" class="btn btn-primary-sf w-100" data-bs-dismiss="offcanvas" data-bs-target="#filtersPanel">
+                                436 sonucu göster
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Hotel Results -->
+            <div class="col-lg-9">
+                @* Controller bir hata/bilgi mesajı gönderdiyse uyarı kutusu göster *@
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <span>@Model.ErrorMessage</span>
+                    </div>
+                }
+                <div class="hotel-list">
+
+                    @* Her otel için bir kart: API'den gelen listeyi döngüyle basıyoruz *@
+                    @foreach (var otel in Model.Hotels)
+                    {
+                        var p = otel.Property;
+                        var fiyat = p.PriceBreakdown?.GrossPrice;
+                        var vergi = p.PriceBreakdown?.ExcludedPrice;
+                        var eskiFiyat = p.PriceBreakdown?.StrikethroughPrice;
+                        var foto = p.PhotoUrls.FirstOrDefault() ?? "";
+
+                        <article class="hotel-card" data-hotel-id="@otel.HotelId">
+                            <div class="hotel-media">
+                                <img src="@foto" alt="@p.Name" loading="lazy">
+                                <button type="button" class="fav-btn" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button>
+                            </div>
+
+                            <div class="hotel-info">
+                                <h3 class="hotel-name">
+                                    @* asp-route-id => adresteki /80754 kısmı, diğerleri ?checkin=... kısmı olur *@
+                                    <a asp-controller="Hotel" asp-action="HotelDetail"
+                                       asp-route-id="@otel.HotelId"
+                                       asp-route-checkin="@girisUrl" asp-route-checkout="@cikisUrl"
+                                       asp-route-adults="@s.Adults" asp-route-children="@s.Children"
+                                       asp-route-rooms="@s.Rooms" asp-route-childAges="@s.ChildAges"
+                                       asp-route-currency="@s.Currency">@p.Name</a>
+                                </h3>
+
+                                @* Yıldız: PropertyClass 0 ise (yıldızsız/apart) hiç gösterme *@
+                                @if (p.PropertyClass > 0)
+                                {
+                                    <div class="hotel-stars">
+                                        <span class="stars" aria-label="@p.PropertyClass yıldız">@(new string('★', p.PropertyClass))</span>
+                                        <span class="stars-text">@p.PropertyClass Yıldızlı</span>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="hotel-side">
+                                @* Puan: yorum yoksa (0) puan kutusunu gösterme *@
+                                @if (p.ReviewScore > 0)
+                                {
+                                    <div class="rating">
+                                        <div class="rating-text">
+                                            <strong>@p.ReviewScoreWord</strong>
+                                            <span>@p.ReviewCount.ToString("N0") değerlendirme</span>
+                                        </div>
+                                        <span class="rating-score">@p.ReviewScore.ToString("0.0")</span>
+                                    </div>
+                                }
+
+                                <div class="price-box">
+                                    @if (eskiFiyat != null)
+                                    {
+                                        <span class="price-note"><s>@eskiFiyat.Currency @eskiFiyat.Value.ToString("N0")</s></span>
+                                    }
+                                    @if (fiyat != null)
+                                    {
+                                        <span class="price">@fiyat.Currency @fiyat.Value.ToString("N0")</span>
+                                    }
+                                    @if (vergi != null)
+                                    {
+                                        <span class="price-note">+ @vergi.Currency @vergi.Value.ToString("N0") vergi ve ücret</span>
+                                    }
+                                    <a asp-controller="Hotel" asp-action="HotelDetail"
+                                       asp-route-id="@otel.HotelId"
+                                       asp-route-checkin="@girisUrl" asp-route-checkout="@cikisUrl"
+                                       asp-route-adults="@s.Adults" asp-route-children="@s.Children"
+                                       asp-route-rooms="@s.Rooms" asp-route-childAges="@s.ChildAges"
+                                       asp-route-currency="@s.Currency"
+                                       class="btn btn-detail">Detayları Gör</a>
+                                </div>
+                            </div>
+                        </article>
+                    }
+
+
+                </div>
+
+                <!-- Pagination -->
+                <nav class="pagination-wrap" aria-label="Sonuç sayfaları">
+                    <span class="pagination-info">@Model.Hotels.Count sonuç</span>
+                    <ul class="pagination sf-pagination mb-0">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" aria-label="Önceki sayfa"><i class="bi bi-chevron-left"></i></a>
+                        </li>
+                        <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item d-none d-sm-block"><a class="page-link" href="#">4</a></li>
+                        <li class="page-item d-none d-sm-block"><a class="page-link" href="#">5</a></li>
+                        <li class="page-item disabled"><span class="page-link">…</span></li>
+                        <li class="page-item"><a class="page-link" href="#">18</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Sonraki sayfa"><i class="bi bi-chevron-right"></i></a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@* Favori kalbini aç/kapat (sadece arayüz, veri kaydı yok) *@
+@section Scripts {
+    <script>
+        document.querySelectorAll('.fav-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var icon = btn.querySelector('i');
+                var active = btn.classList.toggle('is-active');
+                icon.className = active ? 'bi bi-heart-fill' : 'bi bi-heart';
+                btn.setAttribute('aria-label', active ? 'Favorilerden çıkar' : 'Favorilere ekle');
+            });
+        });
+    </script>
+}

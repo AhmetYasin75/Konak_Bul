@@ -1,0 +1,1397 @@
+﻿{
+  "status": true,
+  "message": "Success",
+  "timestamp": 1796381416388,
+  "data": {
+    "hotels": [
+      {
+        "hotel_id": 80754,
+        "accessibilityLabel": "UNA Hotels Galles Milano.\n4 out of 5 stars.\nThis is a Preferred property.\n8.3 Very Good 5797 reviews.\n‎Central Station‬ • ‎2.5 km from downtown‬\n‎Sustainability certification‬\n‎Swimming pool‬.\n Private suite : 2 beds.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 2939 AED. Current price 2704 AED..\n+413 AED taxes and charges.",
+        "property": {
+          "rankingPosition": 0,
+          "reviewScoreWord": "Very Good",
+          "priceBreakdown": {
+            "grossPrice": {
+              "amountRounded": "AED 2,704",
+              "currency": "AED",
+              "value": 2703.57661209727
+            },
+            "benefitBadges": [],
+            "taxExceptions": [],
+            "strikethroughPrice": {
+              "currency": "AED",
+              "value": 2938.68205661809,
+              "amountRounded": "AED 2,939"
+            },
+            "excludedPrice": {
+              "currency": "AED",
+              "value": 413.150539309064
+            }
+          },
+          "name": "UNA Hotels Galles Milano",
+          "checkout": {
+            "fromTime": "00:00",
+            "untilTime": "12:00"
+          },
+          "reviewScore": 8.3,
+          "wishlistName": "Milan",
+          "latitude": 45.480388769715,
+          "mainPhotoId": 468587792,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "accuratePropertyClass": 4,
+          "blockIds": [
+            "8075439_88434879_4_2_0_815692"
+          ],
+          "currency": "EUR",
+          "countryCode": "it",
+          "position": 0,
+          "longitude": 9.21173840761185,
+          "recommendedUnitsConfigurationLabel": "<b>Private suite</b>: 2 beds",
+          "checkinDate": "2027-01-10",
+          "id": 80754,
+          "checkin": {
+            "fromTime": "14:00",
+            "untilTime": "00:00"
+          },
+          "reviewCount": 5797,
+          "isPreferred": true,
+          "propertyClass": 4,
+          "qualityClass": 0,
+          "optOutFromGalleryChanges": 0,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/468587792.jpg?k=0b8361b35aa5cf56b67f17945ff4b017281938a1a6e9e83e47e1d403265cc94d&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/468587792.jpg?k=0b8361b35aa5cf56b67f17945ff4b017281938a1a6e9e83e47e1d403265cc94d&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/468587792.jpg?k=0b8361b35aa5cf56b67f17945ff4b017281938a1a6e9e83e47e1d403265cc94d&o="
+          ],
+          "isFirstPage": true
+        }
+      },
+      {
+        "hotel_id": 17730945,
+        "accessibilityLabel": "Appartamento Duomo-Dateo.\n‎P. Vittoria‬ • ‎2.1 km from downtown‬.\nNew to Booking.com.\n Entire apartment : 3 beds • 2 bedrooms • 1 living room • 1 bathroom.\nPrice for 3 nights,\n2 adults, 2 children.\n1028 AED.\n+201 AED taxes and charges.\nFree cancellation.\nNo prepayment needed.",
+        "property": {
+          "longitude": 9.2149909,
+          "position": 1,
+          "currency": "EUR",
+          "blockIds": [
+            "1773094501_448437642_2_0_0"
+          ],
+          "countryCode": "it",
+          "checkinDate": "2027-01-10",
+          "id": 17730945,
+          "checkin": {
+            "fromTime": "15:00",
+            "untilTime": "18:00"
+          },
+          "recommendedUnitsConfigurationLabel": "<b>Entire apartment</b>: 3 beds • 2 bedrooms • 1 living room • 1 bathroom",
+          "optOutFromGalleryChanges": 0,
+          "reviewCount": 0,
+          "propertyClass": 0,
+          "qualityClass": 0,
+          "isFirstPage": true,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/942383389.jpg?k=55e37abb949776968ff4534c83d790737438cfa0981aa9d7feaad71401a1ae1e&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/942383389.jpg?k=55e37abb949776968ff4534c83d790737438cfa0981aa9d7feaad71401a1ae1e&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/942383389.jpg?k=55e37abb949776968ff4534c83d790737438cfa0981aa9d7feaad71401a1ae1e&o="
+          ],
+          "rankingPosition": 1,
+          "reviewScoreWord": "",
+          "priceBreakdown": {
+            "grossPrice": {
+              "amountRounded": "AED 1,028",
+              "currency": "AED",
+              "value": 1027.63528292429
+            },
+            "benefitBadges": [],
+            "taxExceptions": [],
+            "excludedPrice": {
+              "value": 201.369988995413,
+              "currency": "AED"
+            }
+          },
+          "name": "Appartamento Duomo-Dateo",
+          "checkout": {
+            "fromTime": "00:00",
+            "untilTime": "10:00"
+          },
+          "reviewScore": 0,
+          "wishlistName": "Milan",
+          "ufi": -121726,
+          "accuratePropertyClass": 0,
+          "checkoutDate": "2027-01-13",
+          "latitude": 45.4670229,
+          "mainPhotoId": 942383389
+        }
+      },
+      {
+        "hotel_id": 17419473,
+        "accessibilityLabel": "Moscova Elegant Apt 10 Minutes from Duomo.\n9.3 Wonderful 3 reviews.\n‎In downtown‬.\n Entire apartment : 1 bed • 1 bedroom • 1 bathroom.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 1913 AED. Current price 1760 AED..\n+306 AED taxes and charges.",
+        "property": {
+          "checkout": {
+            "untilTime": "10:00",
+            "fromTime": "00:00"
+          },
+          "reviewScoreWord": "Wonderful",
+          "name": "Moscova Elegant Apt 10 Minutes from Duomo",
+          "priceBreakdown": {
+            "grossPrice": {
+              "currency": "AED",
+              "value": 1759.81507426854,
+              "amountRounded": "AED 1,760"
+            },
+            "benefitBadges": [],
+            "taxExceptions": [],
+            "strikethroughPrice": {
+              "amountRounded": "AED 1,913",
+              "value": 1912.8542981086,
+              "currency": "AED"
+            },
+            "excludedPrice": {
+              "value": 305.796471558071,
+              "currency": "AED"
+            }
+          },
+          "rankingPosition": 2,
+          "accuratePropertyClass": 0,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "mainPhotoId": 927023019,
+          "latitude": 45.4773296,
+          "wishlistName": "Milan",
+          "reviewScore": 9.3,
+          "checkin": {
+            "fromTime": "15:00",
+            "untilTime": "20:00"
+          },
+          "id": 17419473,
+          "checkinDate": "2027-01-10",
+          "recommendedUnitsConfigurationLabel": "<b>Entire apartment</b>: 1 bed • 1 bedroom • 1 bathroom",
+          "longitude": 9.1923369,
+          "position": 2,
+          "countryCode": "it",
+          "blockIds": [
+            "1741947301_445667522_2_0_0"
+          ],
+          "currency": "EUR",
+          "isFirstPage": true,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/927023019.jpg?k=095b3efa9f7ceaf443c43f56d580f8912ac7bb73a699d28df19f14b01758bdb4&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/927023019.jpg?k=095b3efa9f7ceaf443c43f56d580f8912ac7bb73a699d28df19f14b01758bdb4&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/927023019.jpg?k=095b3efa9f7ceaf443c43f56d580f8912ac7bb73a699d28df19f14b01758bdb4&o="
+          ],
+          "optOutFromGalleryChanges": 0,
+          "qualityClass": 0,
+          "propertyClass": 0,
+          "reviewCount": 3
+        }
+      },
+      {
+        "hotel_id": 17017854,
+        "accessibilityLabel": "Navigli Design Collection I-II - 2 bedroom Apartment.\n4 out of 5 for property rating.\n8.7 Excellent 40 reviews.\n‎Navigli‬ • ‎2.6 km from downtown‬.\nMobile-only price.\n Entire apartment – 70 m² : 4 beds • 2 bedrooms • 1 living room • 1 bathroom.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 1847 AED. Current price 1407 AED..\n+267 AED taxes and charges.",
+        "property": {
+          "reviewCount": 40,
+          "qualityClass": 4,
+          "propertyClass": 0,
+          "optOutFromGalleryChanges": 0,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/903414213.jpg?k=3863be2918eea3858b625b691637da713b28e805d7bbce33453677484d1e93d1&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/903414213.jpg?k=3863be2918eea3858b625b691637da713b28e805d7bbce33453677484d1e93d1&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/903414213.jpg?k=3863be2918eea3858b625b691637da713b28e805d7bbce33453677484d1e93d1&o="
+          ],
+          "isFirstPage": true,
+          "blockIds": [
+            "1701785402_441821920_3_0_0"
+          ],
+          "currency": "EUR",
+          "countryCode": "it",
+          "longitude": 9.1639391,
+          "position": 3,
+          "recommendedUnitsConfigurationLabel": "<b>Entire apartment – 70 m²</b>: 4 beds • 2 bedrooms • 1 living room • 1 bathroom",
+          "checkinDate": "2027-01-10",
+          "id": 17017854,
+          "checkin": {
+            "untilTime": "00:00",
+            "fromTime": "15:00"
+          },
+          "wishlistName": "Milan",
+          "reviewScore": 8.7,
+          "latitude": 45.4492314,
+          "mainPhotoId": 903414213,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "accuratePropertyClass": 0,
+          "rankingPosition": 3,
+          "name": "Navigli Design Collection I-II - 2 bedroom Apartment",
+          "reviewScoreWord": "Excellent",
+          "priceBreakdown": {
+            "grossPrice": {
+              "currency": "AED",
+              "value": 1406.96372438457,
+              "amountRounded": "AED 1,407"
+            },
+            "taxExceptions": [],
+            "benefitBadges": [
+              {
+                "text": "Mobile-only price",
+                "identifier": "Mobile Rate",
+                "variant": "constructive",
+                "explanation": "Mobile-only price"
+              }
+            ],
+            "strikethroughPrice": {
+              "amountRounded": "AED 1,847",
+              "value": 1846.99601142769,
+              "currency": "AED"
+            },
+            "excludedPrice": {
+              "value": 267.441646404249,
+              "currency": "AED"
+            }
+          },
+          "checkout": {
+            "untilTime": "11:00",
+            "fromTime": "00:00"
+          }
+        }
+      },
+      {
+        "hotel_id": 187507,
+        "accessibilityLabel": "Milan Suite Hotel.\n4 out of 5 stars.\nThis is a Preferred property.\n8.7 Excellent 1755 reviews.\n‎5.4 km from downtown‬\n‎Sustainability certification‬\n‎Family rooms‬.\n Private suite : 3 beds.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 2823 AED. Current price 2208 AED..\n+359 AED taxes and charges.",
+        "property": {
+          "recommendedUnitsConfigurationLabel": "<b>Private suite</b>: 3 beds",
+          "checkinDate": "2027-01-10",
+          "id": 187507,
+          "checkin": {
+            "fromTime": "14:00",
+            "untilTime": "00:00"
+          },
+          "currency": "EUR",
+          "blockIds": [
+            "18750712_91466320_3_2_0_1440369"
+          ],
+          "countryCode": "it",
+          "longitude": 9.14252132177353,
+          "position": 4,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/699672946.jpg?k=b8d5f83777dd57b7011f5fe096115ab7ae3dd17bb67d9218e8c512223d2a38dc&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/699672946.jpg?k=b8d5f83777dd57b7011f5fe096115ab7ae3dd17bb67d9218e8c512223d2a38dc&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/699672946.jpg?k=b8d5f83777dd57b7011f5fe096115ab7ae3dd17bb67d9218e8c512223d2a38dc&o="
+          ],
+          "isFirstPage": true,
+          "reviewCount": 1755,
+          "qualityClass": 0,
+          "isPreferred": true,
+          "propertyClass": 4,
+          "optOutFromGalleryChanges": 1,
+          "reviewScoreWord": "Excellent",
+          "name": "Milan Suite Hotel",
+          "priceBreakdown": {
+            "grossPrice": {
+              "amountRounded": "AED 2,208",
+              "value": 2207.88272291744,
+              "currency": "AED"
+            },
+            "taxExceptions": [],
+            "benefitBadges": [],
+            "strikethroughPrice": {
+              "amountRounded": "AED 2,823",
+              "value": 2823.41198185112,
+              "currency": "AED"
+            },
+            "excludedPrice": {
+              "currency": "AED",
+              "value": 359.271123135474
+            }
+          },
+          "checkout": {
+            "untilTime": "12:00",
+            "fromTime": "00:00"
+          },
+          "rankingPosition": 4,
+          "latitude": 45.5002222668011,
+          "mainPhotoId": 699672946,
+          "ufi": -121726,
+          "accuratePropertyClass": 4,
+          "checkoutDate": "2027-01-13",
+          "wishlistName": "Milan",
+          "reviewScore": 8.7
+        }
+      },
+      {
+        "hotel_id": 17310772,
+        "accessibilityLabel": "Open sky studio in the center of Milano.\n3 out of 5 for property rating.\n9.4 Wonderful 9 reviews.\n‎In downtown‬.\nEarly 2027 Deal.\n Entire apartment – 40 m² : 2 beds • 1 bedroom • 1 living room • 1 bathroom.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 2021 AED. Current price 1540 AED..\n+260 AED taxes and charges.",
+        "property": {
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/920844542.jpg?k=9268ae9fe372628c762050e61a08b5c07807308fa6c6a4fa62c0daf7620b75f7&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/920844542.jpg?k=9268ae9fe372628c762050e61a08b5c07807308fa6c6a4fa62c0daf7620b75f7&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/920844542.jpg?k=9268ae9fe372628c762050e61a08b5c07807308fa6c6a4fa62c0daf7620b75f7&o="
+          ],
+          "isFirstPage": true,
+          "reviewCount": 9,
+          "qualityClass": 3,
+          "propertyClass": 0,
+          "optOutFromGalleryChanges": 1,
+          "recommendedUnitsConfigurationLabel": "<b>Entire apartment – 40 m²</b>: 2 beds • 1 bedroom • 1 living room • 1 bathroom",
+          "id": 17310772,
+          "checkinDate": "2027-01-10",
+          "checkin": {
+            "untilTime": "23:00",
+            "fromTime": "15:00"
+          },
+          "blockIds": [
+            "1731077201_444725594_3_0_0"
+          ],
+          "currency": "EUR",
+          "countryCode": "it",
+          "longitude": 9.17318638670237,
+          "position": 5,
+          "latitude": 45.4590744366239,
+          "mainPhotoId": 920844542,
+          "accuratePropertyClass": 0,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "wishlistName": "Milan",
+          "reviewScore": 9.4,
+          "reviewScoreWord": "Wonderful",
+          "name": "Open sky studio in the center of Milano",
+          "priceBreakdown": {
+            "benefitBadges": [
+              {
+                "explanation": "Early 2027 Deal",
+                "variant": "constructive",
+                "identifier": "Early Year Deals",
+                "text": "Early 2027 Deal"
+              }
+            ],
+            "taxExceptions": [],
+            "grossPrice": {
+              "value": 1539.63784542613,
+              "currency": "AED",
+              "amountRounded": "AED 1,540"
+            },
+            "excludedPrice": {
+              "value": 260.252502333858,
+              "currency": "AED"
+            },
+            "strikethroughPrice": {
+              "amountRounded": "AED 2,021",
+              "currency": "AED",
+              "value": 2020.57015268253
+            }
+          },
+          "checkout": {
+            "fromTime": "08:00",
+            "untilTime": "11:00"
+          },
+          "rankingPosition": 5
+        }
+      },
+      {
+        "hotel_id": 15613034,
+        "accessibilityLabel": "Residence Inn by Marriott Milano Linate.\nThis is a Preferred property.\n9.2 Wonderful 509 reviews.\n‎4.7 km from downtown‬\n‎Sustainability certification‬\n‎Family rooms‬.\nBreakfast included.\n Entire apartment – 49 m² : 2 beds • 1 bedroom • 1 bathroom.\nPrice for 3 nights,\n2 adults, 2 children.\n4099 AED.\n+887 AED taxes and charges.",
+        "property": {
+          "optOutFromGalleryChanges": 0,
+          "qualityClass": 0,
+          "isPreferred": true,
+          "propertyClass": 0,
+          "reviewCount": 509,
+          "isFirstPage": true,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/808233413.jpg?k=c88d3f8cac13fb5d848eb68a89ad3f8f96a2b352397428ea25b10e75ba62f5d5&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/808233413.jpg?k=c88d3f8cac13fb5d848eb68a89ad3f8f96a2b352397428ea25b10e75ba62f5d5&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/808233413.jpg?k=c88d3f8cac13fb5d848eb68a89ad3f8f96a2b352397428ea25b10e75ba62f5d5&o="
+          ],
+          "longitude": 9.2481968,
+          "position": 6,
+          "countryCode": "it",
+          "currency": "EUR",
+          "blockIds": [
+            "1561303402_427223579_4_1_0"
+          ],
+          "checkin": {
+            "untilTime": "00:00",
+            "fromTime": "15:00"
+          },
+          "id": 15613034,
+          "checkinDate": "2027-01-10",
+          "recommendedUnitsConfigurationLabel": "<b>Entire apartment – 49 m²</b>: 2 beds • 1 bedroom • 1 bathroom",
+          "wishlistName": "Milan",
+          "reviewScore": 9.2,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "accuratePropertyClass": 0,
+          "mainPhotoId": 808233413,
+          "latitude": 45.4690756,
+          "rankingPosition": 6,
+          "checkout": {
+            "untilTime": "12:00",
+            "fromTime": "00:00"
+          },
+          "reviewScoreWord": "Wonderful",
+          "name": "Residence Inn by Marriott Milano Linate",
+          "priceBreakdown": {
+            "excludedPrice": {
+              "value": 887.026503452964,
+              "currency": "AED"
+            },
+            "taxExceptions": [],
+            "benefitBadges": [],
+            "grossPrice": {
+              "amountRounded": "AED 4,099",
+              "value": 4098.97353209316,
+              "currency": "AED"
+            }
+          }
+        }
+      },
+      {
+        "hotel_id": 80628,
+        "accessibilityLabel": "The Best Hotel.\n2 out of 5 stars.\n7.6 Good 2675 reviews.\n‎Central Station‬ • ‎2.5 km from downtown‬\n‎Family rooms‬.\nBreakfast included.\n Hotel room : 3 beds.\nPrice for 3 nights,\n2 adults, 2 children.\n1204 AED.\n+211 AED taxes and charges.",
+        "property": {
+          "rankingPosition": 7,
+          "checkout": {
+            "fromTime": "00:00",
+            "untilTime": "11:00"
+          },
+          "reviewScoreWord": "Good",
+          "name": "The Best Hotel",
+          "priceBreakdown": {
+            "excludedPrice": {
+              "currency": "AED",
+              "value": 211.021119686227
+            },
+            "grossPrice": {
+              "value": 1203.66692867686,
+              "currency": "AED",
+              "amountRounded": "AED 1,204"
+            },
+            "taxExceptions": [],
+            "benefitBadges": []
+          },
+          "wishlistName": "Milan",
+          "reviewScore": 7.6,
+          "mainPhotoId": 276415309,
+          "latitude": 45.4822957062511,
+          "checkoutDate": "2027-01-13",
+          "ufi": -121726,
+          "accuratePropertyClass": 2,
+          "countryCode": "it",
+          "blockIds": [
+            "8062804_88434721_3_1_0"
+          ],
+          "currency": "EUR",
+          "longitude": 9.20897170901299,
+          "position": 7,
+          "recommendedUnitsConfigurationLabel": "<b>Hotel room</b>: 3 beds",
+          "checkin": {
+            "untilTime": "00:00",
+            "fromTime": "14:00"
+          },
+          "checkinDate": "2027-01-10",
+          "id": 80628,
+          "qualityClass": 0,
+          "propertyClass": 2,
+          "reviewCount": 2675,
+          "optOutFromGalleryChanges": 0,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/276415309.jpg?k=4c56b6472dab5adb8031827c34cfaba548fc18de7704da06e12fe9cd7a935a62&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/276415309.jpg?k=4c56b6472dab5adb8031827c34cfaba548fc18de7704da06e12fe9cd7a935a62&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/276415309.jpg?k=4c56b6472dab5adb8031827c34cfaba548fc18de7704da06e12fe9cd7a935a62&o="
+          ],
+          "isFirstPage": true
+        }
+      },
+      {
+        "hotel_id": 17000187,
+        "accessibilityLabel": "Spacious Aparment 10 mins walk from Duomo.\n4 out of 5 for property rating.\n9.5 Exceptional 2 reviews.\n‎In downtown‬\n‎Family rooms‬.\n Entire apartment – 100 m² : 4 beds • 3 bedrooms • 1 living room • 1 bathroom.\nPrice for 3 nights,\n2 adults, 2 children.\n2087 AED.\n+115 AED taxes and charges.\nFree cancellation.",
+        "property": {
+          "optOutFromGalleryChanges": 1,
+          "reviewCount": 2,
+          "propertyClass": 0,
+          "qualityClass": 4,
+          "isFirstPage": true,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/903004098.jpg?k=956c519636ab7db9477ffecca4a54fe57a8d809356b17f2590610f6db632d9f5&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/903004098.jpg?k=956c519636ab7db9477ffecca4a54fe57a8d809356b17f2590610f6db632d9f5&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/903004098.jpg?k=956c519636ab7db9477ffecca4a54fe57a8d809356b17f2590610f6db632d9f5&o="
+          ],
+          "position": 8,
+          "longitude": 9.2027574,
+          "blockIds": [
+            "1700018701_441652791_6_0_0"
+          ],
+          "currency": "EUR",
+          "countryCode": "it",
+          "checkinDate": "2027-01-10",
+          "id": 17000187,
+          "checkin": {
+            "fromTime": "15:00",
+            "untilTime": "22:00"
+          },
+          "recommendedUnitsConfigurationLabel": "<b>Entire apartment – 100 m²</b>: 4 beds • 3 bedrooms • 1 living room • 1 bathroom",
+          "reviewScore": 9.5,
+          "wishlistName": "Milan",
+          "ufi": -121726,
+          "accuratePropertyClass": 0,
+          "checkoutDate": "2027-01-13",
+          "latitude": 45.4606082,
+          "mainPhotoId": 903004098,
+          "rankingPosition": 8,
+          "priceBreakdown": {
+            "excludedPrice": {
+              "value": 114.511005601059,
+              "currency": "AED"
+            },
+            "grossPrice": {
+              "value": 2087.44020626931,
+              "currency": "AED",
+              "amountRounded": "AED 2,087"
+            },
+            "taxExceptions": [],
+            "benefitBadges": []
+          },
+          "reviewScoreWord": "Exceptional",
+          "name": "Spacious Aparment 10 mins walk from Duomo",
+          "checkout": {
+            "fromTime": "07:00",
+            "untilTime": "11:00"
+          }
+        }
+      },
+      {
+        "hotel_id": 16743377,
+        "accessibilityLabel": "Porta Romana Guesthouse - Foresteria Lombarda.\n3 out of 5 for property rating.\n8.2 Very Good 48 reviews.\n‎1.8 km from downtown‬.\n Private room : 2 beds.\nPrice for 3 nights,\n2 adults, 2 children.\n1662 AED.\n+263 AED taxes and charges.\nFree cancellation.",
+        "property": {
+          "mainPhotoId": 887782631,
+          "latitude": 45.4507998,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "accuratePropertyClass": 0,
+          "reviewScore": 8.2,
+          "wishlistName": "Milan",
+          "checkout": {
+            "fromTime": "00:00",
+            "untilTime": "10:00"
+          },
+          "reviewScoreWord": "Very Good",
+          "priceBreakdown": {
+            "excludedPrice": {
+              "currency": "AED",
+              "value": 262.854844457673
+            },
+            "benefitBadges": [],
+            "taxExceptions": [],
+            "grossPrice": {
+              "amountRounded": "AED 1,662",
+              "currency": "AED",
+              "value": 1662.36143721014
+            }
+          },
+          "name": "Porta Romana Guesthouse - Foresteria Lombarda",
+          "rankingPosition": 9,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/887782631.jpg?k=7c0fbb857d7b09d0f8b1349e261ee7bac491d5fe70014983c1721bae4a5ff31e&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/887782631.jpg?k=7c0fbb857d7b09d0f8b1349e261ee7bac491d5fe70014983c1721bae4a5ff31e&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/887782631.jpg?k=7c0fbb857d7b09d0f8b1349e261ee7bac491d5fe70014983c1721bae4a5ff31e&o="
+          ],
+          "isFirstPage": true,
+          "propertyClass": 0,
+          "qualityClass": 3,
+          "reviewCount": 48,
+          "optOutFromGalleryChanges": 1,
+          "recommendedUnitsConfigurationLabel": "<b>Private room</b>: 2 beds",
+          "checkin": {
+            "untilTime": "00:00",
+            "fromTime": "15:00"
+          },
+          "checkinDate": "2027-01-10",
+          "id": 16743377,
+          "countryCode": "it",
+          "currency": "EUR",
+          "blockIds": [
+            "1674337701_439197491_3_0_0"
+          ],
+          "longitude": 9.2003506,
+          "position": 9
+        }
+      },
+      {
+        "hotel_id": 89775,
+        "accessibilityLabel": "Idea Hotel Milano San Siro.\n4 out of 5 stars.\n6.4 Pleasant 9420 reviews.\n‎San Siro‬ • ‎8.7 km from downtown‬\n‎Family rooms‬.\n Hotel room : 2 beds.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 1268 AED. Current price 1166 AED..\n+246 AED taxes and charges.",
+        "property": {
+          "rankingPosition": 10,
+          "checkout": {
+            "untilTime": "12:00",
+            "fromTime": "00:00"
+          },
+          "name": "Idea Hotel Milano San Siro",
+          "reviewScoreWord": "Pleasant",
+          "priceBreakdown": {
+            "grossPrice": {
+              "currency": "AED",
+              "value": 1166.25562649627,
+              "amountRounded": "AED 1,166"
+            },
+            "benefitBadges": [],
+            "taxExceptions": [],
+            "strikethroughPrice": {
+              "amountRounded": "AED 1,268",
+              "value": 1267.64550707991,
+              "currency": "AED"
+            },
+            "excludedPrice": {
+              "value": 246.046775916793,
+              "currency": "AED"
+            }
+          },
+          "reviewScore": 6.4,
+          "wishlistName": "Milan",
+          "ufi": -121726,
+          "accuratePropertyClass": 4,
+          "checkoutDate": "2027-01-13",
+          "mainPhotoId": 98038093,
+          "latitude": 45.471349689645,
+          "position": 10,
+          "longitude": 9.07769501209259,
+          "countryCode": "it",
+          "currency": "EUR",
+          "blockIds": [
+            "8977510_88441208_0_2_0"
+          ],
+          "checkin": {
+            "fromTime": "15:00",
+            "untilTime": "00:00"
+          },
+          "checkinDate": "2027-01-10",
+          "id": 89775,
+          "recommendedUnitsConfigurationLabel": "<b>Hotel room</b>: 2 beds",
+          "optOutFromGalleryChanges": 0,
+          "propertyClass": 4,
+          "qualityClass": 0,
+          "reviewCount": 9420,
+          "isFirstPage": true,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/98038093.jpg?k=59c2d086f7453e7e0bac51071ce7cef07f3a8752461939cf4e5a32c9962d25b0&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/98038093.jpg?k=59c2d086f7453e7e0bac51071ce7cef07f3a8752461939cf4e5a32c9962d25b0&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/98038093.jpg?k=59c2d086f7453e7e0bac51071ce7cef07f3a8752461939cf4e5a32c9962d25b0&o="
+          ]
+        }
+      },
+      {
+        "hotel_id": 14172994,
+        "accessibilityLabel": "Lh HOTELS.\n4 out of 5 stars.\nThis is a Preferred property.\n8.2 Very Good 1069 reviews.\n‎Certosa‬ • ‎6.5 km from downtown‬\n‎Family rooms‬.\nBreakfast included.\n Hotel room : 2 beds.\nPrice for 3 nights,\n2 adults, 2 children.\n2147 AED.\n+334 AED taxes and charges.",
+        "property": {
+          "wishlistName": "Milan",
+          "reviewScore": 8.2,
+          "checkoutDate": "2027-01-13",
+          "ufi": -121726,
+          "accuratePropertyClass": 4,
+          "mainPhotoId": 882693042,
+          "latitude": 45.5004923,
+          "rankingPosition": 11,
+          "checkout": {
+            "untilTime": "11:00",
+            "fromTime": "10:00"
+          },
+          "name": "Lh HOTELS",
+          "reviewScoreWord": "Very Good",
+          "priceBreakdown": {
+            "excludedPrice": {
+              "value": 333.99043300309,
+              "currency": "AED"
+            },
+            "grossPrice": {
+              "amountRounded": "AED 2,147",
+              "currency": "AED",
+              "value": 2147.08135501986
+            },
+            "taxExceptions": [],
+            "benefitBadges": []
+          },
+          "optOutFromGalleryChanges": 0,
+          "qualityClass": 0,
+          "propertyClass": 4,
+          "isPreferred": true,
+          "reviewCount": 1069,
+          "isFirstPage": true,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/882693042.jpg?k=2d6c81e6e7d7e5c229508bc053e453e2f1d7de0a1495d62935438a24aa4e4eef&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/882693042.jpg?k=2d6c81e6e7d7e5c229508bc053e453e2f1d7de0a1495d62935438a24aa4e4eef&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/882693042.jpg?k=2d6c81e6e7d7e5c229508bc053e453e2f1d7de0a1495d62935438a24aa4e4eef&o="
+          ],
+          "position": 11,
+          "longitude": 9.1229595,
+          "countryCode": "it",
+          "blockIds": [
+            "1417299404_413407004_4_1_0"
+          ],
+          "currency": "EUR",
+          "checkin": {
+            "untilTime": "00:00",
+            "fromTime": "14:00"
+          },
+          "checkinDate": "2027-01-10",
+          "id": 14172994,
+          "recommendedUnitsConfigurationLabel": "<b>Hotel room</b>: 2 beds"
+        }
+      },
+      {
+        "hotel_id": 13711214,
+        "accessibilityLabel": "The FLOOR.\n3 out of 5 stars.\nThis is a Preferred property.\n8.5 Very Good 700 reviews.\n‎In downtown‬\n‎Family rooms‬.\n Private suite – 25 m² : 2 beds • 1 bedroom • 1 living room • 1 bathroom.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 3697 AED. Current price 3401 AED..\n+115 AED taxes and charges.",
+        "property": {
+          "countryCode": "it",
+          "currency": "EUR",
+          "blockIds": [
+            "1371121404_409317167_3_2_0"
+          ],
+          "position": 12,
+          "longitude": 9.18205947729817,
+          "recommendedUnitsConfigurationLabel": "<b>Private suite – 25 m²</b>: 2 beds • 1 bedroom • 1 living room • 1 bathroom",
+          "checkin": {
+            "untilTime": "00:30",
+            "fromTime": "15:00"
+          },
+          "checkinDate": "2027-01-10",
+          "id": 13711214,
+          "qualityClass": 0,
+          "isPreferred": true,
+          "propertyClass": 3,
+          "reviewCount": 700,
+          "optOutFromGalleryChanges": 1,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/759021404.jpg?k=6c8040a5834f5ca84c823eb41078806bf43a12a1dccc23bb820fa727fd388481&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/759021404.jpg?k=6c8040a5834f5ca84c823eb41078806bf43a12a1dccc23bb820fa727fd388481&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/759021404.jpg?k=6c8040a5834f5ca84c823eb41078806bf43a12a1dccc23bb820fa727fd388481&o="
+          ],
+          "isFirstPage": true,
+          "rankingPosition": 12,
+          "checkout": {
+            "fromTime": "00:00",
+            "untilTime": "10:00"
+          },
+          "priceBreakdown": {
+            "taxExceptions": [],
+            "benefitBadges": [],
+            "grossPrice": {
+              "value": 3401.4937563073,
+              "currency": "AED",
+              "amountRounded": "AED 3,401"
+            },
+            "excludedPrice": {
+              "currency": "AED",
+              "value": 114.511005601059
+            },
+            "strikethroughPrice": {
+              "amountRounded": "AED 3,697",
+              "currency": "AED",
+              "value": 3697.2740933442
+            }
+          },
+          "reviewScoreWord": "Very Good",
+          "name": "The FLOOR",
+          "wishlistName": "Milan",
+          "reviewScore": 8.5,
+          "mainPhotoId": 759021404,
+          "latitude": 45.4606855610715,
+          "accuratePropertyClass": 3,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13"
+        }
+      },
+      {
+        "hotel_id": 17396864,
+        "accessibilityLabel": "15 min from duomo- metro a 2 min private garden.\n4 out of 5 for property rating.\n9.2 Wonderful 5 reviews.\n‎Central Station‬ • ‎2.7 km from downtown‬\n‎Garden‬.\nEarly 2027 Deal.\n Entire apartment – 55 m² : 2 beds • 1 bedroom • 1 bathroom.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 1208 AED. Current price 945 AED..\n+194 AED taxes and charges.",
+        "property": {
+          "rankingPosition": 13,
+          "checkout": {
+            "fromTime": "00:00",
+            "untilTime": "10:00"
+          },
+          "reviewScoreWord": "Wonderful",
+          "priceBreakdown": {
+            "strikethroughPrice": {
+              "currency": "AED",
+              "value": 1207.57060452026,
+              "amountRounded": "AED 1,208"
+            },
+            "excludedPrice": {
+              "value": 193.938701861094,
+              "currency": "AED"
+            },
+            "grossPrice": {
+              "currency": "AED",
+              "value": 945.445803869446,
+              "amountRounded": "AED 945"
+            },
+            "taxExceptions": [],
+            "benefitBadges": [
+              {
+                "explanation": "Early 2027 Deal",
+                "identifier": "Early Year Deals",
+                "variant": "constructive",
+                "text": "Early 2027 Deal"
+              }
+            ]
+          },
+          "name": "15 min from duomo- metro a 2 min private garden",
+          "reviewScore": 9.2,
+          "wishlistName": "Milan",
+          "mainPhotoId": 925793306,
+          "latitude": 45.4826215,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "accuratePropertyClass": 0,
+          "countryCode": "it",
+          "currency": "EUR",
+          "blockIds": [
+            "1739686401_445500521_4_0_0"
+          ],
+          "longitude": 9.212311,
+          "position": 13,
+          "recommendedUnitsConfigurationLabel": "<b>Entire apartment – 55 m²</b>: 2 beds • 1 bedroom • 1 bathroom",
+          "checkin": {
+            "fromTime": "16:00",
+            "untilTime": "00:00"
+          },
+          "checkinDate": "2027-01-10",
+          "id": 17396864,
+          "propertyClass": 0,
+          "qualityClass": 4,
+          "reviewCount": 5,
+          "optOutFromGalleryChanges": 0,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/925793306.jpg?k=1b401d8e54a354dad94f728d37605ffcc33d658a8ac52989d8c4c086b6a93eef&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/925793306.jpg?k=1b401d8e54a354dad94f728d37605ffcc33d658a8ac52989d8c4c086b6a93eef&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/925793306.jpg?k=1b401d8e54a354dad94f728d37605ffcc33d658a8ac52989d8c4c086b6a93eef&o="
+          ],
+          "isFirstPage": true
+        }
+      },
+      {
+        "hotel_id": 88942,
+        "accessibilityLabel": "Hilton Milan.\n4 out of 5 stars.\nThis is a Preferred property.\n8.7 Excellent 1107 reviews.\n‎Central Station‬ • ‎2.6 km from downtown‬\n‎Sustainability certification‬\n‎Family rooms‬.\n2 beds.\nPrice for 3 nights,\n2 adults, 2 children.\n4090 AED.\n+528 AED taxes and charges.",
+        "property": {
+          "reviewCount": 1107,
+          "qualityClass": 0,
+          "isPreferred": true,
+          "propertyClass": 4,
+          "optOutFromGalleryChanges": 0,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/927002936.jpg?k=786d8bb5e0c85c28447e275f34d23811258fba42072bf5a83bc154ff25b01ebf&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/927002936.jpg?k=786d8bb5e0c85c28447e275f34d23811258fba42072bf5a83bc154ff25b01ebf&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/927002936.jpg?k=786d8bb5e0c85c28447e275f34d23811258fba42072bf5a83bc154ff25b01ebf&o="
+          ],
+          "isFirstPage": true,
+          "currency": "EUR",
+          "blockIds": [
+            "8894226_94301941_2_33_0"
+          ],
+          "countryCode": "it",
+          "position": 14,
+          "longitude": 9.19995278120041,
+          "recommendedUnitsConfigurationLabel": "2 beds",
+          "checkinDate": "2027-01-10",
+          "id": 88942,
+          "checkin": {
+            "fromTime": "16:00",
+            "untilTime": "00:00"
+          },
+          "wishlistName": "Milan",
+          "reviewScore": 8.7,
+          "latitude": 45.4861328913016,
+          "mainPhotoId": 927002936,
+          "checkoutDate": "2027-01-13",
+          "ufi": -121726,
+          "accuratePropertyClass": 4,
+          "rankingPosition": 14,
+          "name": "Hilton Milan",
+          "reviewScoreWord": "Excellent",
+          "priceBreakdown": {
+            "benefitBadges": [],
+            "taxExceptions": [],
+            "grossPrice": {
+              "amountRounded": "AED 4,090",
+              "currency": "AED",
+              "value": 4089.75619135759
+            },
+            "excludedPrice": {
+              "currency": "AED",
+              "value": 528.257956397629
+            }
+          },
+          "checkout": {
+            "fromTime": "00:00",
+            "untilTime": "11:00"
+          }
+        }
+      },
+      {
+        "hotel_id": 83358,
+        "accessibilityLabel": "Hotel Domenichino.\n3 out of 5 stars.\nThis is a Preferred property.\n8.1 Very Good 4313 reviews.\n‎Fiera Milano City‬ • ‎3.3 km from downtown‬\n‎Family rooms‬.\n Hotel room : 4 beds.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 2208 AED. Current price 2032 AED..\n+335 AED taxes and charges.",
+        "property": {
+          "checkout": {
+            "fromTime": "03:00",
+            "untilTime": "11:30"
+          },
+          "reviewScoreWord": "Very Good",
+          "name": "Hotel Domenichino",
+          "priceBreakdown": {
+            "grossPrice": {
+              "value": 2031.76439869535,
+              "currency": "AED",
+              "amountRounded": "AED 2,032"
+            },
+            "taxExceptions": [],
+            "benefitBadges": [],
+            "strikethroughPrice": {
+              "amountRounded": "AED 2,208",
+              "currency": "AED",
+              "value": 2208.42137285604
+            },
+            "excludedPrice": {
+              "currency": "AED",
+              "value": 335.353034448211
+            }
+          },
+          "rankingPosition": 15,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "accuratePropertyClass": 3,
+          "mainPhotoId": 750356037,
+          "latitude": 45.4720719665668,
+          "wishlistName": "Milan",
+          "reviewScore": 8.1,
+          "checkin": {
+            "untilTime": "00:00",
+            "fromTime": "14:30"
+          },
+          "checkinDate": "2027-01-10",
+          "id": 83358,
+          "recommendedUnitsConfigurationLabel": "<b>Hotel room</b>: 4 beds",
+          "position": 15,
+          "longitude": 9.14799839258194,
+          "countryCode": "it",
+          "currency": "EUR",
+          "blockIds": [
+            "8335806_91907355_0_2_0"
+          ],
+          "isFirstPage": true,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/750356037.jpg?k=399d9c3e6382abf1466d8b0117d18820e6dcb9bfe52de0a1e6c272fc45281ca6&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/750356037.jpg?k=399d9c3e6382abf1466d8b0117d18820e6dcb9bfe52de0a1e6c272fc45281ca6&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/750356037.jpg?k=399d9c3e6382abf1466d8b0117d18820e6dcb9bfe52de0a1e6c272fc45281ca6&o="
+          ],
+          "optOutFromGalleryChanges": 0,
+          "qualityClass": 0,
+          "propertyClass": 3,
+          "isPreferred": true,
+          "reviewCount": 4313
+        }
+      },
+      {
+        "hotel_id": 1379105,
+        "accessibilityLabel": "Glam Milano.\n4 out of 5 stars.\nThis is a Preferred property.\n8.3 Very Good 4170 reviews.\n‎Central Station‬ • ‎2.4 km from downtown‬\n‎Sustainability certification‬\n‎Family rooms‬.\n Hotel room : 3 beds.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 2130 AED. Current price 1959 AED..\n+332 AED taxes and charges.",
+        "property": {
+          "optOutFromGalleryChanges": 0,
+          "reviewCount": 4170,
+          "qualityClass": 0,
+          "isPreferred": true,
+          "propertyClass": 4,
+          "isFirstPage": true,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/54321000.jpg?k=974439bb2f0720b902cbd6d9a070fe72a6e62598ae0747d68e81332645633812&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/54321000.jpg?k=974439bb2f0720b902cbd6d9a070fe72a6e62598ae0747d68e81332645633812&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/54321000.jpg?k=974439bb2f0720b902cbd6d9a070fe72a6e62598ae0747d68e81332645633812&o="
+          ],
+          "position": 16,
+          "longitude": 9.20305592936097,
+          "currency": "EUR",
+          "blockIds": [
+            "137910503_88479579_3_2_0"
+          ],
+          "countryCode": "it",
+          "id": 1379105,
+          "checkinDate": "2027-01-10",
+          "checkin": {
+            "fromTime": "14:00",
+            "untilTime": "00:00"
+          },
+          "recommendedUnitsConfigurationLabel": "<b>Hotel room</b>: 3 beds",
+          "wishlistName": "Milan",
+          "reviewScore": 8.3,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "accuratePropertyClass": 4,
+          "latitude": 45.4838995674742,
+          "mainPhotoId": 54321000,
+          "rankingPosition": 16,
+          "name": "Glam Milano",
+          "reviewScoreWord": "Very Good",
+          "priceBreakdown": {
+            "strikethroughPrice": {
+              "amountRounded": "AED 2,130",
+              "value": 2129.83964110834,
+              "currency": "AED"
+            },
+            "excludedPrice": {
+              "value": 332.266406196541,
+              "currency": "AED"
+            },
+            "grossPrice": {
+              "value": 1959.46461492633,
+              "currency": "AED",
+              "amountRounded": "AED 1,959"
+            },
+            "benefitBadges": [],
+            "taxExceptions": []
+          },
+          "checkout": {
+            "fromTime": "00:00",
+            "untilTime": "12:00"
+          }
+        }
+      },
+      {
+        "hotel_id": 15476804,
+        "accessibilityLabel": "Palazzo Loreto Hotel Milano.\n4 out of 5 stars.\nThis is a Preferred property.\n8.7 Excellent 1263 reviews.\n‎Distretto Viale Monza‬ • ‎3.4 km from downtown‬\n‎Sustainability certification‬.\n Hotel room : 2 beds.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 1801 AED. Current price 1657 AED..\n+299 AED taxes and charges.",
+        "property": {
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "accuratePropertyClass": 4,
+          "mainPhotoId": 848890328,
+          "latitude": 45.4874426,
+          "wishlistName": "Milan",
+          "reviewScore": 8.7,
+          "checkout": {
+            "fromTime": "00:00",
+            "untilTime": "12:00"
+          },
+          "priceBreakdown": {
+            "strikethroughPrice": {
+              "amountRounded": "AED 1,801",
+              "currency": "AED",
+              "value": 1801.27113071894
+            },
+            "excludedPrice": {
+              "currency": "AED",
+              "value": 299.409302134545
+            },
+            "grossPrice": {
+              "value": 1657.17822377606,
+              "currency": "AED",
+              "amountRounded": "AED 1,657"
+            },
+            "taxExceptions": [],
+            "benefitBadges": []
+          },
+          "reviewScoreWord": "Excellent",
+          "name": "Palazzo Loreto Hotel Milano",
+          "rankingPosition": 17,
+          "isFirstPage": true,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/848890328.jpg?k=75daa87a665d1cfc841ef798f526a0070cbd84b8ab2da7919ff63577be964139&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/848890328.jpg?k=75daa87a665d1cfc841ef798f526a0070cbd84b8ab2da7919ff63577be964139&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/848890328.jpg?k=75daa87a665d1cfc841ef798f526a0070cbd84b8ab2da7919ff63577be964139&o="
+          ],
+          "optOutFromGalleryChanges": 0,
+          "qualityClass": 0,
+          "isPreferred": true,
+          "propertyClass": 4,
+          "reviewCount": 1263,
+          "checkin": {
+            "untilTime": "00:00",
+            "fromTime": "14:00"
+          },
+          "id": 15476804,
+          "checkinDate": "2027-01-10",
+          "recommendedUnitsConfigurationLabel": "<b>Hotel room</b>: 2 beds",
+          "position": 17,
+          "longitude": 9.2168324,
+          "countryCode": "it",
+          "blockIds": [
+            "1547680402_426006694_3_2_0"
+          ],
+          "currency": "EUR"
+        }
+      },
+      {
+        "hotel_id": 1477986,
+        "accessibilityLabel": "Casa Sarpi.\n4 out of 5 for property rating.\n8.6 Excellent 44 reviews.\n‎Sempione‬ • ‎2.1 km from downtown‬\n‎Family rooms‬.\nMobile-only price.\n Entire apartment – 40 m² : 2 beds • 1 bedroom • 1 living room • 1 bathroom.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 1527 AED. Current price 1386 AED..\n+115 AED taxes and charges.\nFree cancellation.",
+        "property": {
+          "recommendedUnitsConfigurationLabel": "<b>Entire apartment – 40 m²</b>: 2 beds • 1 bedroom • 1 living room • 1 bathroom",
+          "id": 1477986,
+          "checkinDate": "2027-01-10",
+          "checkin": {
+            "untilTime": "00:00",
+            "fromTime": "15:00"
+          },
+          "blockIds": [
+            "147798601_335607313_4_0_0"
+          ],
+          "currency": "EUR",
+          "countryCode": "it",
+          "position": 18,
+          "longitude": 9.17598617825161,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/54202501.jpg?k=d39bac4e9badc8eff3af4e1ed494ff54c2bf8907a497dba365f6e9997571eae0&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/54202501.jpg?k=d39bac4e9badc8eff3af4e1ed494ff54c2bf8907a497dba365f6e9997571eae0&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/54202501.jpg?k=d39bac4e9badc8eff3af4e1ed494ff54c2bf8907a497dba365f6e9997571eae0&o="
+          ],
+          "isFirstPage": true,
+          "reviewCount": 44,
+          "propertyClass": 0,
+          "qualityClass": 4,
+          "optOutFromGalleryChanges": 0,
+          "reviewScoreWord": "Excellent",
+          "priceBreakdown": {
+            "excludedPrice": {
+              "currency": "AED",
+              "value": 114.511005601059
+            },
+            "strikethroughPrice": {
+              "value": 1526.81340801412,
+              "currency": "AED",
+              "amountRounded": "AED 1,527"
+            },
+            "taxExceptions": [],
+            "benefitBadges": [
+              {
+                "explanation": "Mobile-only price",
+                "variant": "constructive",
+                "identifier": "Mobile Rate",
+                "text": "Mobile-only price"
+              }
+            ],
+            "grossPrice": {
+              "amountRounded": "AED 1,386",
+              "currency": "AED",
+              "value": 1386.06029696282
+            }
+          },
+          "name": "Casa Sarpi",
+          "checkout": {
+            "fromTime": "00:00",
+            "untilTime": "11:00"
+          },
+          "rankingPosition": 18,
+          "latitude": 45.4813611622751,
+          "mainPhotoId": 54202501,
+          "ufi": -121726,
+          "checkoutDate": "2027-01-13",
+          "accuratePropertyClass": 0,
+          "reviewScore": 8.6,
+          "wishlistName": "Milan"
+        }
+      },
+      {
+        "hotel_id": 14411351,
+        "accessibilityLabel": "7BA Hotel Milano.\n4 out of 5 stars.\nThis is a Preferred property.\n8.6 Excellent 1796 reviews.\n‎Central Station‬ • ‎1.9 km from downtown‬\n‎Sustainability certification‬.\n Hotel room : 3 beds.\nPrice for 3 nights,\n2 adults, 2 children.\nOriginal price 2741 AED. Current price 2522 AED..\n+393 AED taxes and charges.",
+        "property": {
+          "qualityClass": 0,
+          "propertyClass": 4,
+          "isPreferred": true,
+          "reviewCount": 1796,
+          "optOutFromGalleryChanges": 0,
+          "photoUrls": [
+            "https://cf.bstatic.com/xdata/images/hotel/square500/770168184.jpg?k=bf7dc2397f4b7556a307f99858850d0ec13bd4041b17fee3e594faf2e9d4806f&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square1024/770168184.jpg?k=bf7dc2397f4b7556a307f99858850d0ec13bd4041b17fee3e594faf2e9d4806f&o=",
+            "https://cf.bstatic.com/xdata/images/hotel/square2000/770168184.jpg?k=bf7dc2397f4b7556a307f99858850d0ec13bd4041b17fee3e594faf2e9d4806f&o="
+          ],
+          "isFirstPage": true,
+          "countryCode": "it",
+          "currency": "EUR",
+          "blockIds": [
+            "1441135103_415559263_4_2_0"
+          ],
+          "longitude": 9.2066879,
+          "position": 19,
+          "recommendedUnitsConfigurationLabel": "<b>Hotel room</b>: 3 beds",
+          "checkin": {
+            "fromTime": "14:00",
+            "untilTime": "00:00"
+          },
+          "checkinDate": "2027-01-10",
+          "id": 14411351,
+          "wishlistName": "Milan",
+          "reviewScore": 8.6,
+          "mainPhotoId": 770168184,
+          "latitude": 45.476341,
+          "checkoutDate": "2027-01-13",
+          "ufi": -121726,
+          "accuratePropertyClass": 4,
+          "rankingPosition": 19,
+          "checkout": {
+            "untilTime": "12:00",
+            "fromTime": "00:00"
+          },
+          "reviewScoreWord": "Excellent",
+          "priceBreakdown": {
+            "taxExceptions": [],
+            "benefitBadges": [],
+            "grossPrice": {
+              "amountRounded": "AED 2,522",
+              "currency": "AED",
+              "value": 2522.11205530118
+            },
+            "excludedPrice": {
+              "value": 393.425620986623,
+              "currency": "AED"
+            },
+            "strikethroughPrice": {
+              "amountRounded": "AED 2,741",
+              "currency": "AED",
+              "value": 2741.43251193218
+            }
+          },
+          "name": "7BA Hotel Milano"
+        }
+      }
+    ],
+    "meta": [
+      {
+        "title": "4903 properties"
+      }
+    ],
+    "appear": [
+      {
+        "id": "cma",
+        "component": {
+          "props": {
+            "content": {
+              "props": {
+                "items": [
+                  {
+                    "props": {
+                      "component": {
+                        "props": {
+                          "items": [
+                            {
+                              "props": {
+                                "text": [
+                                  {
+                                    "font": "body_2",
+                                    "text": "Read more on how payments affect the order of listed properties"
+                                  },
+                                  {
+                                    "font": "strong_2",
+                                    "color": "foreground",
+                                    "text": "  "
+                                  },
+                                  {
+                                    "color": "action_foreground",
+                                    "font": "body_2",
+                                    "linkActions": [
+                                      {
+                                        "props": {
+                                          "url": "booking://webview?url=https%3A%2F%2Fm.booking.com%2Fgeneral.en-us.html%3Faid%3D332731%3Btmpl%3Ddocs%2Fterms-and-conditions"
+                                        }
+                                      }
+                                    ],
+                                    "text": "Learn more"
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "spacing": "spacing_half"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "props": {}
+                  },
+                  {
+                    "props": {
+                      "component": {
+                        "props": {
+                          "tertiaryTintedColor": "foreground",
+                          "variant": "tertiary_tinted",
+                          "accessibilityLabel": "Dismiss ranking information banner",
+                          "icon": "close"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "fitContentWidth": true
+              }
+            },
+            "fill": true
+          }
+        }
+      },
+      {
+        "contentUrl": "https://mobile-apps.booking.com/json/mobile.saba?route_path=saba-chat-entrypoint&arrival_date=2027-01-10&categories_filter_additional_data=&departure_date=2027-01-13&dest_ids=-121726&exposure_api_version=2.59&flex_window=0&generate_map_bounding_box=1&guest_qty=2&include_bh_quality_classification=1&include_genius_badge=1&include_rtb=1&include_ski_information=1&location_source=autocomplete&mobile_saba_variant=1&outcome=search_results&reason=new_search&room_qty=1&sb_calendar_open=1&search_type=city&selected_filter_sources=&sort_by=auto&sort_by_source=sort_options&source=startup_page&travel_purpose=&units=metric&offset=0&affiliate_id=332731&attribution_affiliate_id=332731&currency_code=AED&device_id=4f107521dcc4dcef931ad8fc3d026b9e&distance_unit=metric&languagecode=en-us&min_saba_version=31&network_type=wifi&notification_auth_status=3&saba_version=179&screen_density=3&temperature_unit=c&user_os=26.6&user_version=69.4-iphone&children_age=0%2C17&children_qty=2&categories_filter=price%3A%3AAED-min-max&page=search-results"
+      },
+      {
+        "component": {
+          "props": {
+            "title": "",
+            "text": "Properties with these icons have been awarded Booking.com's quality rating for homes"
+          }
+        },
+        "id": "banner_qualityrating"
+      },
+      {
+        "component": {
+          "props": {
+            "id": "signin_now",
+            "component": {
+              "props": {
+                "text": "Get instant access to our Genius loyalty program and enjoy discounts at properties worldwide.",
+                "title": "Sign in and save money"
+              }
+            }
+          }
+        },
+        "label": "Sign in and save money\nGet instant access to our Genius loyalty program and enjoy discounts at properties worldwide."
+      },
+      {
+        "component": {
+          "props": {
+            "component": {
+              "props": {
+                "payload": {
+                  "language_code": "en-us",
+                  "currency_code": "AED",
+                  "placements": [
+                    {
+                      "destination_location": {
+                        "cc1": "it",
+                        "ufi": -121726
+                      },
+                      "page": "ACCOMMODATION_SEARCH_RESULTS",
+                      "accommodation_context": {
+                        "check_out": "2027-01-13",
+                        "children": [
+                          0,
+                          17
+                        ],
+                        "adults": 2,
+                        "check_in": "2027-01-10"
+                      },
+                      "client_id": "7d2c4e07-b1ab-417c-909d-b68e8c410de7",
+                      "placement_name": "IN_FEED_ATTRACTION_BANNER"
+                    }
+                  ],
+                  "screen_width": 1,
+                  "header_override": {
+                    "X-Booking-CCXP-Version": "2.59",
+                    "X-Booking-Deeplink-Affiliate-Id": 0,
+                    "X-Booking-Affiliate-Id": 332731
+                  },
+                  "display_mode": "STANDARD"
+                },
+                "method": "post",
+                "contentUrl": "https://mobile-apps.booking.com/json/mobile.saba?route_path=cross-sell&arrival_date=2027-01-10&categories_filter_additional_data=&departure_date=2027-01-13&dest_ids=-121726&exposure_api_version=2.59&flex_window=0&generate_map_bounding_box=1&guest_qty=2&include_bh_quality_classification=1&include_genius_badge=1&include_rtb=1&include_ski_information=1&location_source=autocomplete&mobile_saba_variant=1&outcome=search_results&reason=new_search&room_qty=1&sb_calendar_open=1&search_type=city&selected_filter_sources=&sort_by=auto&sort_by_source=sort_options&source=startup_page&travel_purpose=&units=metric&offset=0&affiliate_id=332731&attribution_affiliate_id=332731&currency_code=AED&device_id=4f107521dcc4dcef931ad8fc3d026b9e&distance_unit=metric&languagecode=en-us&min_saba_version=31&network_type=wifi&notification_auth_status=3&saba_version=179&screen_density=3&temperature_unit=c&user_os=26.6&user_version=69.4-iphone&children_age=0%2C17&children_qty=2&categories_filter=price%3A%3AAED-min-max&component_id=attractions_cross_sell"
+              }
+            },
+            "id": "attractions_cross_sell"
+          }
+        }
+      }
+    ]
+  }
+}
